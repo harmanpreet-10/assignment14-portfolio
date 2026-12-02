@@ -1,54 +1,65 @@
+import DeveloperSetup from './pages/DeveloperSetup';
+import Resources from './pages/Resources';
+import Skills from './pages/Skills';
+import Work from './pages/Work';
 import React from 'react';
+import { BrowserRouter, NavLink, Routes, Route } from 'react-router-dom';
 import { Button } from './components/Button/Button';
-import { Label } from './components/Label';
-import { Text } from './components/Text';
-import { Table } from './components/Table';
-import { TableHeader } from './components/TableHeader';
-import { TableRow } from './components/TableRow';
-import { TableCell } from './components/TableCell';
-import { TableFooter } from './components/TableFooter';
-import { Dropdown } from './components/Dropdown';
-import { RadioButton } from './components/RadioButton';
-import { Img } from './components/Img';
-import { HeroImage } from './components/HeroImage';
-import { Card } from './components/Card';
 import './App.css';
+
+function Home() {
+  return (
+    <section className="hero">
+      <p className="eyebrow">WELCOME TO MY PORTFOLIO</p>
+      <h1>Harmanpreet Kaur</h1>
+      <h2>Full Stack Web Development Student</h2>
+      <p>
+        I am passionate about building responsive, accessible and user-friendly web applications.
+      </p>
+      <p>Red River College Polytechnic | Winnipeg, Manitoba</p>
+      <NavLink to="/work">
+        <Button text="Explore My Work" backgroundColor="#7c3aed" />
+      </NavLink>
+    </section>
+  );
+}
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <h1>UI Garden</h1>
-        <p>Reusable React Component Library</p>
-        <div className="button-container">
-          <Button text="Default Button" />
-          <Button text="Green Button" backgroundColor="#28a745" />
-          <Button text="Red Button" backgroundColor="#dc3545" />
-          <Button text="Disabled Button" disabled />
-        </div>
-        <h2>Component Gallery</h2>
-        <div className="garden-gallery">
-          <Label text="Label" />
-          <Text text="Text component" />
-          <Dropdown text="Choose an option" />
-          <RadioButton text="Radio button" />
-          <Img text="Image preview" />
-          <HeroImage text="Hero image" />
-          <Card text="Card component" />
-          <Table text="Table component" />
-          <table>
-            <TableHeader text="Table header" />
-            <tbody>
-              <TableRow text="Table row" />
-              <tr>
-                <TableCell text="Table cell" />
-              </tr>
-            </tbody>
-            <TableFooter text="Table footer" />
-          </table>
-        </div>
-      </header>
-    </div>
+    <BrowserRouter>
+      <div className="portfolio">
+        <header className="navbar">
+          <NavLink to="/" className="brand">
+            HK Portfolio
+          </NavLink>
+
+          <nav aria-label="Main navigation">
+            <NavLink to="/" end>
+              Home
+            </NavLink>
+            <NavLink to="/work">Work</NavLink>
+            <NavLink to="/skills">Skills</NavLink>
+            <NavLink to="/resources">Resources</NavLink>
+            <NavLink to="/setup">Developer Setup</NavLink>
+          </nav>
+        </header>
+
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/work" element={<Work />} />
+            <Route path="/skills" element={<Skills />} />
+            <Route path="/resources" element={<Resources />} />
+            <Route path="/setup" element={<DeveloperSetup />} />
+          </Routes>
+        </main>
+
+        <footer>
+          <p>© 2026 Harmanpreet Kaur | Developer Portfolio</p>
+        </footer>
+      </div>
+    </BrowserRouter>
   );
 }
+
 export default App;

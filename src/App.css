@@ -1,58 +1,236 @@
-.App {
-  min-height: 100vh;
-  text-align: center;
+* {
+  box-sizing: border-box;
 }
 
-.App-header {
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0f0b1d;
+  color: #f8fafc;
+}
+
+.portfolio {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  box-sizing: border-box;
-  background-color: #282c34;
-  color: white;
 }
 
-.button-container {
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 6%;
+  background: #181126;
+  border-bottom: 1px solid #35274d;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.brand {
+  color: #c4b5fd;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  margin-top: 24px;
-  width: 100%;
-  max-width: 700px;
+  gap: 24px;
 }
 
-@media (max-width: 480px) {
-  .button-container {
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+  color: #c4b5fd;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 24px;
+}
+
+.hero {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #c4b5fd;
+  letter-spacing: 3px;
+  font-size: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 72px);
+  margin: 20px 0;
+  color: #ddd6fe;
+}
+
+.hero h2 {
+  color: #c4b5fd;
+  font-weight: 400;
+}
+
+.hero p {
+  line-height: 1.8;
+}
+
+.hero button {
+  margin-top: 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  background: #181126;
+  color: #cbd5e1;
+  border-top: 1px solid #35274d;
+}
+
+@media (max-width: 768px) {
+  .navbar {
     flex-direction: column;
-    align-items: stretch;
   }
+
+  nav {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .hero {
+    padding: 40px 10px;
+  }
+}
+.page-section h1 {
+  font-size: 42px;
+  color: #ddd6fe;
 }
 
-.garden-gallery {
+.page-description {
+  color: #cbd5e1;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 18px;
-  align-items: center;
-  width: min(100%, 1000px);
-  margin: 20px auto;
-  text-align: left;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 28px;
 }
-.garden-gallery table {
-  border-collapse: collapse;
+
+.project-card {
+  background: #181126;
+  border: 1px solid #35274d;
+  border-radius: 16px;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.project-card img {
   width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
 }
-.garden-gallery img {
-  max-width: 100%;
+
+.project-card h2 {
+  color: #ddd6fe;
 }
-@media (max-width: 600px) {
-  .garden-gallery {
-    grid-template-columns: 1fr;
-    padding: 0 12px;
-    box-sizing: border-box;
-  }
+
+.project-card p {
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.project-link {
+  display: inline-block;
+  background: #7c3aed;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  background: #6d28d9;
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 35px;
+}
+
+.skill-card {
+  background: #191326;
+  border: 1px solid #352b48;
+  border-radius: 16px;
+  padding: 28px;
+  transition: transform 0.2s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: #a78bfa;
+}
+
+.skill-card h2 {
+  color: #ddd6fe;
+  margin-top: 0;
+}
+
+.skill-card p {
+  line-height: 1.7;
+  color: #cbd5e1;
+}
+
+.resource-icon {
+  display: block;
+  font-size: 42px;
+  margin-bottom: 18px;
+}
+
+.skill-card .project-link {
+  margin-top: 12px;
+}
+
+.setup-page {
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 24px;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.setup-page {
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 24px;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-top: 36px;
 }
